@@ -1,0 +1,2 @@
+{{- if .Date.IsZero }}{{ errorf "%s: the file name must start with a date, as in 2026-12-27-my-post.md" .File.Path }}{{ end }}
+<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ if .Draft }} · Draft{{ end }}</p>

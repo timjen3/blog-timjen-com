@@ -1,0 +1,12 @@
+{{- /* Inlines an icon from https://lucide.dev/icons by name. Decorative: hidden from screen readers.
+       A missing icon is a warning, so previews still work offline. Deploys fail on warnings. */ -}}
+{{- $url := printf "https://cdn.jsdelivr.net/npm/lucide-static@%s/icons/%s.svg" site.Params.lucide . -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- if .Err -}}
+    {{- warnf "Couldn't download icon %q: %s" $ .Err -}}
+  {{- else if not .Value -}}
+    {{- warnf "No icon named %q. See https://lucide.dev/icons" $ -}}
+  {{- else -}}
+<span class="icon" aria-hidden="true">{{ .Value.Content | replaceRE `(?s)<!--.*?-->\s*` "" | replaceRE `\s+` " " | safeHTML }}</span>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,41 @@
+baseURL = "https://blog.timjen.com/"
+title = "timjen blog"
+locale = "en-us"
+enableEmoji = true # :rocket: and similar codes
+disableKinds = ["section", "taxonomy", "term"]
+
+[params]
+  description = "Posts by timjen."
+  theme = "https://timjen.com/theme.css" # Colors and fonts shared with timjen.com
+  lucide = "1.96.0" # Icon set version, from https://lucide.dev
+
+[pagination]
+  pagerSize = 5 # Posts per page on the home page
+
+[frontmatter]
+  date = [":filename"] # 2026-12-27-my-post.md sets the date and the address.
+
+[markup.goldmark.renderer]
+  unsafe = true # Allow HTML such as <kbd> and <details> in posts.
+
+[markup.goldmark.renderHooks.image]
+  useEmbedded = "always" # Resolve image paths against assets/.
+
+[markup.highlight]
+  noClasses = false # Colors come from main.css, so they follow dark mode.
+  lineNumbersInTable = false
+
+# Links in the page header. Icons are names from https://lucide.dev/icons
+[[menus.main]]
+  name = "timjen.com"
+  url = "https://timjen.com"
+  weight = 1
+  [menus.main.params]
+    icon = "globe"
+
+[[menus.main]]
+  name = "Wiki"
+  url = "https://wiki.timjen.com"
+  weight = 2
+  [menus.main.params]
+    icon = "book-open"

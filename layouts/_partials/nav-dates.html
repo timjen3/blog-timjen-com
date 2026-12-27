@@ -1,0 +1,27 @@
+{{- /* Posts by year, then month. The current post's month starts expanded, or the latest month elsewhere. */ -}}
+{{- $current := . -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $open := cond .IsPage .Date (index $posts.ByDate.Reverse 0).Date -}}
+<ul>
+  {{- range $posts.GroupByDate "2006" }}
+  <li>
+    <details{{ if eq .Key ($open.Format "2006") }} open{{ end }}>
+      <summary>{{ .Key }}</summary>
+      <ul>
+        {{- range .Pages.GroupByDate "2006-01" }}
+        <li>
+          <details{{ if eq .Key ($open.Format "2006-01") }} open{{ end }}>
+            <summary>{{ (index .Pages 0).Date.Format "January" }}</summary>
+            <ul>
+              {{- range .Pages.ByDate.Reverse }}
+              <li><a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+              {{- end }}
+            </ul>
+          </details>
+        </li>
+        {{- end }}
+      </ul>
+    </details>
+  </li>
+  {{- end }}
+</ul>

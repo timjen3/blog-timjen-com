@@ -1,0 +1,9 @@
+{{- /* Returns a post's description or, without one, the text of its first paragraph. */ -}}
+{{- $summary := .Description -}}
+{{- if not $summary -}}
+  {{- range findRE `(?s)<p>.*?</p>` .Content -}}
+    {{- $summary = . | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- if $summary }}{{ break }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $summary -}}

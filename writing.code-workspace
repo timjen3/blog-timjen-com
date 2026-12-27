@@ -1,0 +1,20 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "files.exclude": {
+      ".github": true,
+      ".vscode": true,
+      "layouts": true,
+      "scripts": true,
+      "static": true,
+      "public": true,
+      "resources": true,
+      "assets/css": true,
+      ".git*": true,
+      ".hugo*": true,
+      "hugo.toml": true,
+      "README.md": true,
+      "*.code-workspace": true
+    }
+  }
+}

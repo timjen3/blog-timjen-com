@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{- with cond .IsPage (partial "summary.html" .) site.Params.description }}
+  <meta name="description" content="{{ . }}">
+  {{- end }}
+  <meta name="color-scheme" content="light dark">
+  {{- if .IsPage }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ site.Params.theme }}">
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+</head>
+<body>
+  <header class="site">
+    <a class="home" href="{{ site.Home.RelPermalink }}" aria-label="Blog home" title="Blog home">{{ partial "icon.html" "house" }}</a>
+    <nav aria-label="Site">
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}">{{ with .Params.icon }}{{ partial "icon.html" . }}{{ end }}{{ .Name }}</a>
+      {{- end }}
+      <button class="menu" type="button" popovertarget="sidebar">Posts</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Posts by date" popover>
+      {{- partial "nav-dates.html" . }}
+    </nav>
+    <main>
+      {{- block "main" . }}{{ end }}
+    </main>
+  </div>
+</body>
+</html>

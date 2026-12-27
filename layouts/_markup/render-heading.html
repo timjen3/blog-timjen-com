@@ -1,0 +1,2 @@
+{{- /* Hugo puts a placeholder in the address of a heading that uses the icon shortcode. This removes it. */ -}}
+<h{{ .Level }} id="{{ .Anchor | replaceRE `-?hahahugoshortcode\w+?hbhb-?` "" }}">{{ .Text }}</h{{ .Level }}>

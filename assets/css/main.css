@@ -1,0 +1,418 @@
+/* Colors and fonts come from https://timjen.com/theme.css. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans, sans-serif);
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Page frame */
+
+.site {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.site nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site .home {
+  color: var(--text);
+}
+
+.site .home:hover {
+  color: var(--accent);
+}
+
+.icon svg {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+
+.home .icon svg {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: -0.3em;
+}
+
+/* Flex keeps the hover underline off the gap between icon and text. */
+.site nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site nav .icon {
+  display: flex;
+}
+
+.site a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 2.5rem 0;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Sidebar: a column on wide screens, a menu opened from the header on narrow ones. */
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 48rem);
+  gap: 3rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 100vh;
+  margin: 0;
+  padding: 2.5rem 0.5rem 2.5rem 0;
+  overflow-y: auto;
+  align-self: start;
+  border: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar ul ul {
+  margin-left: 0.3rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.sidebar li {
+  padding: 0.15rem 0;
+}
+
+/* Line posts up with month names, which sit after the arrow. */
+.sidebar li > a {
+  display: block;
+  padding-left: 1rem;
+}
+
+.sidebar summary {
+  padding-left: 1rem;
+  list-style: none;
+}
+
+.sidebar summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin: 0 0.55rem 0.15rem -0.9rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.sidebar details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.sidebar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  text-decoration: underline;
+}
+
+.sidebar [aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.menu {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 52rem) {
+  .layout {
+    display: block;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(20rem, 85vw);
+    height: 100%;
+    padding: 1.5rem;
+    border-left: 1px solid var(--line);
+    font-size: 1.0625rem;
+  }
+
+  .sidebar:not(:popover-open) {
+    display: none;
+  }
+
+  .sidebar::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 2rem 0 0.75rem;
+  line-height: 1.25;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+h1 + .meta,
+h2 + .meta {
+  margin-top: -0.5rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* Home page: post summaries, then links to newer and older ones */
+
+.post-summary {
+  margin: 2.5rem 0;
+}
+
+.post-summary h2 {
+  margin-top: 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.pager .older {
+  margin-left: auto;
+}
+
+/* Content */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.alert {
+  border-color: var(--accent);
+  color: inherit;
+}
+
+.alert-title {
+  margin-bottom: -0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.alert.warning,
+.alert.caution {
+  border-color: var(--warn);
+}
+
+.alert.warning .alert-title,
+.alert.caution .alert-title {
+  color: var(--warn);
+}
+
+/* Wide tables scroll instead of stretching the page. */
+table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.4rem 1.5rem 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Code */
+
+code,
+kbd,
+pre {
+  font-family: var(--mono, monospace);
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Syntax highlighting: https://github.com/alecthomas/chroma lists the classes. */
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+  color: var(--muted);
+}
+
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt) {
+  color: var(--accent);
+}
+
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: var(--string);
+}
+
+.chroma .gi {
+  color: var(--accent);
+}
+
+.chroma .gd {
+  color: var(--warn);
+}
+
+.chroma .hl {
+  display: inline-block;
+  min-width: 100%;
+  background: var(--line);
+}
+
+.chroma .ln {
+  margin-right: 1rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+/* Print */
+@media print {
+  .site nav,
+  .sidebar,
+  .pager {
+    display: none;
+  }
+}
