@@ -33,7 +33,7 @@ The date isn't part of the address, so you can change it without breaking links.
 
 ## Write the post
 
-The [example post](content/posts/2026-12-27-example.md) shows icons, links, callouts, code, and tables. It is a draft, so it appears only in the preview.
+The [comprehensive example](local/content/posts/2026-12-27-comprehensive-example.md) shows everything a post can contain and how to write it: icons, links, callouts, code, diagrams, tables, embedded data, images, and more. Copy from it freely. It appears only in the preview, at <http://localhost:1313/posts/comprehensive-example/>.
 
 ### Icons
 
@@ -53,6 +53,29 @@ Put images in `assets/images/`, in a folder named after the post:
 ![Description](/images/my-first-post/photo.png)
 ```
 
+### Data files
+
+Put CSV, YAML, and other text files in `assets/data/`, in a folder named after the post:
+
+```markdown
+{{< data "my-first-post/results.csv" >}}
+```
+
+A CSV file becomes a table, and anything else becomes a code block. Both get a link to the file.
+
+### Diagrams
+
+A code block marked `mermaid` is drawn as a diagram:
+
+````markdown
+```mermaid
+flowchart LR
+  draft[Draft] --> publish[Publish]
+```
+````
+
+[Mermaid's documentation](https://mermaid.js.org/intro/) covers the other types.
+
 ## Preview
 
 In a WSL terminal, from the repo folder:
@@ -63,7 +86,7 @@ bash scripts/serve.sh
 
 Then open <http://localhost:1313>. Edits show up when you save. Press Ctrl+C in the terminal to stop.
 
-The preview needs Hugo or Docker, and includes drafts.
+The preview needs Hugo or Docker. It shows the whole blog, plus drafts and local-only posts.
 
 ## Publish
 
@@ -72,6 +95,16 @@ The preview needs Hugo or Docker, and includes drafts.
 
 Pushing alone does not update the blog.
 
-A misspelled icon, a link to a missing post, or a file name without a date stops the deploy, with an error saying what is wrong. A missing image does not, so check those in the preview.
+A misspelled icon, a link to a missing post, a missing data file, or a file name without a date stops the deploy, with an error saying what is wrong. A missing image or a mistake in a diagram does not, so check those in the preview.
 
-Drafts stay off the blog, but anyone can read them in the repo if it is public.
+## What is public
+
+| | On the blog | In the repo on GitHub |
+| --- | --- | --- |
+| Posts in `content/posts/` | Yes | Yes |
+| Drafts | No | Yes |
+| Local-only posts in `local/content/posts/` | No | Yes |
+
+If the repo is public, anyone can read everything pushed to it, including past versions of a file.
+
+Local-only posts are for reference while writing, like the comprehensive example. Their data and images go in `local/assets/`. Published posts can't link to them or to drafts.

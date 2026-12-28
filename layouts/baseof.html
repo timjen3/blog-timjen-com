@@ -38,5 +38,13 @@
       {{- block "main" . }}{{ end }}
     </main>
   </div>
+  {{- if .Store.Get "mermaid" }}
+  {{- with resources.Get "js/mermaid/mermaid.min.js" | fingerprint }}
+  <script src="{{ .RelPermalink }}" defer></script>
+  {{- end }}
+  {{- with resources.Get "js/diagrams.js" | fingerprint }}
+  <script src="{{ .RelPermalink }}" defer></script>
+  {{- end }}
+  {{- end }}
 </body>
 </html>

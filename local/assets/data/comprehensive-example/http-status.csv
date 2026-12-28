@@ -1,0 +1,5 @@
+Code,Name,Meaning
+200,OK,Request succeeded
+301,Moved Permanently,"Use the new URL, now and later"
+404,Not Found,Nothing at this address
+503,Service Unavailable,Try again later

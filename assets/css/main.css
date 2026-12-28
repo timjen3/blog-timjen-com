@@ -338,6 +338,32 @@ td {
   vertical-align: top;
 }
 
+/* Embedded data files */
+
+.data {
+  margin: 1.25rem 0;
+}
+
+.data > :first-child,
+.data pre {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+figcaption a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+figcaption a:hover {
+  text-decoration: underline;
+}
+
 /* Code */
 
 code,
@@ -406,6 +432,13 @@ pre code {
   margin-right: 1rem;
   color: var(--muted);
   user-select: none;
+}
+
+/* Diagrams */
+
+.mermaid {
+  padding: 0;
+  background: none;
 }
 
 /* Print */

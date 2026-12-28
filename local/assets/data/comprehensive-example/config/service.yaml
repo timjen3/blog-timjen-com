@@ -1,0 +1,6 @@
+# Sample config file
+name: example
+port: 8080
+features:
+  - search
+  - export

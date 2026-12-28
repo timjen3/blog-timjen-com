@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Third-party file, kept byte for byte and out of diffs.
+assets/js/mermaid/mermaid.min.js -text -diff linguist-vendored

@@ -1,0 +1,14 @@
+# Used only by the local preview (hugo server). Adds the posts and files in local/,
+# which deploys never read.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "local/content"
+  target = "content"
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "local/assets"
+  target = "assets"

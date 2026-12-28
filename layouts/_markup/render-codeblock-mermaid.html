@@ -1,0 +1,3 @@
+{{- /* baseof.html loads the Mermaid library on pages that set this flag. */ -}}
+{{- .Page.Store.Set "mermaid" true -}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>

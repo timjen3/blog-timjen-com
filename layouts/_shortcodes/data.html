@@ -1,0 +1,22 @@
+{{- /* Usage: {{< data "my-post/file.csv" >}}, a path under assets/data/. */ -}}
+{{- $path := printf "data/%s" (.Get 0) -}}
+{{- $file := resources.Get $path -}}
+{{- if not $file }}{{ errorf "%s: no such file: assets/%s" .Position $path }}{{ else -}}
+{{- $ext := path.Ext $path | strings.TrimPrefix "." -}}
+<figure class="data">
+{{- if eq $ext "csv" }}
+  {{- $rows := $file | transform.Unmarshal }}
+  <table>
+    <thead><tr>{{ range index $rows 0 }}<th>{{ . }}</th>{{ end }}</tr></thead>
+    <tbody>
+    {{- range after 1 $rows }}
+      <tr>{{ range . }}<td>{{ . }}</td>{{ end }}</tr>
+    {{- end }}
+    </tbody>
+  </table>
+{{- else }}
+  {{ transform.Highlight $file.Content $ext }}
+{{- end }}
+  <figcaption><a href="{{ $file.RelPermalink }}">{{ path.Base $path }}</a></figcaption>
+</figure>
+{{- end -}}

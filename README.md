@@ -9,11 +9,13 @@ This file covers how the site is built and hosted. To write and publish posts, s
 | Path | Contents |
 | --- | --- |
 | `content/posts/` | Posts |
-| `assets/images/` | Images used in posts |
-| `assets/css/` | Styles |
+| `assets/data/`, `assets/images/` | Files that posts embed |
+| `assets/css/`, `assets/js/` | Styles and scripts |
+| `local/` | Posts and files that appear only in the preview |
 | `layouts/` | Hugo templates |
 | `static/` | Files copied to the site as is |
 | `hugo.toml` | Site settings, including the header links |
+| `config/development/hugo.toml` | Extra settings for the preview |
 | `writing.code-workspace` | VS Code workspace that hides everything except writing files |
 
 ## How it works
@@ -26,7 +28,10 @@ There is no Hugo theme. The templates are in `layouts/`, and `baseof.html` is th
 - **Home page:** shows five posts at a time, set by `pagerSize` in `hugo.toml`.
 - **Icons:** downloaded from [Lucide](https://lucide.dev) when the site is built and placed in the page, so readers never load them from another site. `lucide` in `hugo.toml` sets the version.
 - **Links and callouts:** the templates in `_markup/` turn links to `.md` files into page addresses and style callouts.
+- **Embedded data:** the `data` shortcode in `_shortcodes/` turns CSV files into tables and other text files into code blocks.
+- **Diagrams:** posts with a `mermaid` code block load [Mermaid](https://mermaid.js.org) from `assets/js/mermaid/`. `assets/js/diagrams.js` draws the diagrams in the site's colors.
 - **Feed:** Hugo publishes an RSS feed at `/index.xml`.
+- **Local-only posts:** `config/development/hugo.toml` adds `local/` to the site. Only the preview uses that file, so deploys never read the folder.
 
 ## Previewing
 
@@ -40,7 +45,20 @@ To roll back, revert the commit on `main`, push, and run the workflow again.
 
 ## Upgrading Hugo
 
-`.hugo-version` sets the version used for Docker and deploys. Read the [release notes](https://github.com/gohugoio/hugo/releases), change the version, and check the example post in the preview.
+`.hugo-version` sets the version used for Docker and deploys. Read the [release notes](https://github.com/gohugoio/hugo/releases), change the version, and check the [comprehensive example](http://localhost:1313/posts/comprehensive-example/) in the preview.
+
+## Upgrading Mermaid
+
+Read the [release notes](https://github.com/mermaid-js/mermaid/releases), then download the new version and its license from the repo root:
+
+```sh
+version=13.0.0 # Change this
+for file in dist/mermaid.min.js LICENSE; do
+  curl -fsSL "https://cdn.jsdelivr.net/npm/mermaid@$version/$file" -o "assets/js/mermaid/$(basename "$file")"
+done
+```
+
+Check the diagrams in the comprehensive example afterwards, in light and dark mode.
 
 ## Hosting
 
