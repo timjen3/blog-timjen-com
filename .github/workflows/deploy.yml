@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Manual only: run it from the Actions tab.
+# Runs on every push to main, or manually from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

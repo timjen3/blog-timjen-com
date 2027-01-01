@@ -39,9 +39,9 @@ There is no Hugo theme. The templates are in `layouts/`, and `baseof.html` is th
 
 ## Deploying
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages. It runs only when started by hand, so pushing to `main` does not deploy. Any warning from Hugo fails the build.
+`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages. It runs on every push to `main`, and can also be started by hand from the Actions tab. Any warning from Hugo fails the build.
 
-To roll back, revert the commit on `main`, push, and run the workflow again.
+To roll back, revert the commit on `main` and push.
 
 ## Upgrading Hugo
 

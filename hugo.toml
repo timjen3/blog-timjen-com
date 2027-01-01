@@ -32,10 +32,3 @@ disableKinds = ["section", "taxonomy", "term"]
   weight = 1
   [menus.main.params]
     icon = "globe"
-
-[[menus.main]]
-  name = "Wiki"
-  url = "https://wiki.timjen.com"
-  weight = 2
-  [menus.main.params]
-    icon = "book-open"

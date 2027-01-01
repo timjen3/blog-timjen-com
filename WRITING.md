@@ -29,7 +29,7 @@ These lines are optional, under `title`:
 - `description: ...` replaces the first paragraph as the summary.
 - `draft: true` keeps the post off the blog until you remove it.
 
-The date isn't part of the address, so you can change it without breaking links. Changing the words after it does break them. A post with a future date is not published until you deploy on or after that date.
+The date isn't part of the address, so you can change it without breaking links. Changing the words after it does break them. A post with a future date is not published until a deploy runs on or after that date, so push again or run the deploy by hand once the date arrives.
 
 ## Write the post
 
@@ -90,10 +90,9 @@ The preview needs Hugo or Docker. It shows the whole blog, plus drafts and local
 
 ## Publish
 
-1. Commit your changes and push them to `main`.
-2. On GitHub, open [Deploy to GitHub Pages](https://github.com/timjen3/blog-timjen-com/actions/workflows/deploy.yml), click **Run workflow**, and keep `main` selected.
+Commit your changes and push them to `main`. The blog updates automatically.
 
-Pushing alone does not update the blog.
+To check on a deploy, open [Deploy to GitHub Pages](https://github.com/timjen3/blog-timjen-com/actions/workflows/deploy.yml) on GitHub. To deploy again without a new commit, click **Run workflow** there and keep `main` selected.
 
 A misspelled icon, a link to a missing post, a missing data file, or a file name without a date stops the deploy, with an error saying what is wrong. A missing image or a mistake in a diagram does not, so check those in the preview.
 
